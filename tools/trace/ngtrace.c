@@ -158,7 +158,7 @@ static void mmc_write(uint16_t a, uint8_t v) {
 
 static void mem_wr(uint16_t a, uint8_t v) {
   if (watch_on && a >= (uint16_t)watch_lo && a <= (uint16_t)watch_hi)
-    fprintf(stderr, "W $%04X=$%02X from $%04X b%d\n", a, v, PC, (PC >= 0xC000) ? 7 : prg_bank);
+    fprintf(stderr, "W $%04X=$%02X from $%04X b%d fr=%llu cyc=%llu\n", a, v, PC, (PC >= 0xC000) ? 7 : prg_bank, (unsigned long long)(cycles / CYCLES_PER_FRAME), (unsigned long long)cycles);
   if (a < 0x2000) { ram[a & 0x7FF] = v; return; }
   if (a < 0x4000) {
     int r = a & 7;

@@ -9,4 +9,4 @@ build/
 roms/
 __pycache__/
 work-traces/
-tools/trace/z2trace
+tools/trace/ngtrace

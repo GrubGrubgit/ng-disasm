@@ -22,3 +22,7 @@ First rebuilds 2026-11-30 (unseeded pipeline, no tentries):
 
 Conclusion: dumps genuine, da65+ca65/ld65 chain usable (full ROM
 rebuilds byte-identical via make for both variants). MMC1, no SRAM.
+
+## Seeded rebuilds 2026-11-30 (tentries landed)
+
+Base: b0-2 0.0 pct, b3 5.7 pct (931B), b4 13.8 pct (2254B), b5 4.2 pct (695B), b6 4.3 pct (703B), b7 56.5 pct (9253B); 9/9 PARITY-OK + ROM-PARITY-OK (sha1 ca513f84...9c). Redux: same tentries (tentries-ng-redux/ mirrors tentries/, addresses identical since the 4-byte diff moves no code), seeded b7 56.5 pct identical to base; 9/9 PARITY-OK + ROM-PARITY-OK (sha1 c39b7239...64). Tentries: prg3 80F4 8137 8161 8217 822B 82B9 837A 8000 83CB 83E6 84C3 84D7; prg5 8000 800F 8025 80BE 8126 8139 8176 8193 81D4 81FD 8210 8396 83A3 83B4 BFB3 8003 8006; prg6 8006 805C 807F 812A 8157 8166 8171 81A4 8222 82BE BFB3 8000; prg7 F91A FFDA.
