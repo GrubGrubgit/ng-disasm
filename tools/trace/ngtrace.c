@@ -83,6 +83,7 @@ static int esp;
 
 #define CYCLES_PER_FRAME 29781
 #define VBLANK_START (29781 - 2273)
+#define SPRITE0_CYCLE 12000
 
 static int in_vblank(void) {
   return (cycles % CYCLES_PER_FRAME) >= (uint64_t)VBLANK_START;
@@ -95,7 +96,9 @@ static uint8_t mem_rd(uint16_t a) {
     int r = a & 7;
     if (r == 2) {
       uint8_t v = 0;
-      if (in_vblank()) { v |= 0x80; if (reg2001 & 0x18) v |= 0x40; }
+      { uint64_t _fc = cycles % (uint64_t)CYCLES_PER_FRAME;
+      if (in_vblank()) { v |= 0x80; }
+      if ((reg2001 & 0x18) && (_fc >= (uint64_t)SPRITE0_CYCLE)) { v |= 0x40; } }
       ppu_latch = 0;
       sc_latch = 0;
       return v;
