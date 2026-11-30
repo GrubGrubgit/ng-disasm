@@ -124,6 +124,7 @@ LABEL { NAME "entry_D55E"; ADDR $D55E; };
 LABEL { NAME "entry_D5B3"; ADDR $D5B3; };
 LABEL { NAME "entry_D63A"; ADDR $D63A; };
 LABEL { NAME "entry_D707"; ADDR $D707; };
+LABEL { NAME "entry_D784"; ADDR $D784; };
 LABEL { NAME "entry_D7E9"; ADDR $D7E9; };
 LABEL { NAME "entry_D818"; ADDR $D818; };
 LABEL { NAME "entry_D84C"; ADDR $D84C; };
