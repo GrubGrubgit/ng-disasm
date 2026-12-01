@@ -1,0 +1,56 @@
+LC195 kindmap (bank7; bytes at $C195 in work/banks-ng/prg7.bin)
+kind -> action-table -> action routines. * = entry in prg7.tentries.
+kinds 44-49: LC195 entry IS the routine (boxer actions reused).
+stub-tail A5 79 / 09 40 (LDA $79 / ORA #$40) ends kinds 00-16,33 cleanly;
+other tables run into following bytes: n listed, tail unverified except
+routines observed firing in tracers (tg19/tg21/tg23 census).
+kind 00: table=C1ED n=6 [boxer] C1F9* C21D* C241* C26A* C27C* C2A3*
+kind 01: table=C2B0 n=3 C2B6* C2DC* C307*
+kind 02: table=C33C n=4 C344* C368* C37E* C3AE*
+kind 03: table=C3B9 n=2 C3BD* C3E1*
+kind 04: table=C3F6 n=6 C402* C41B* C431* C466* C487* C4BE*
+kind 05: table=C4CF n=3 C4D5* C4F1* C51D*
+kind 06: table=C532 n=5 C53C* C55A* C577* C58E* C5AE*
+kind 07: table=C5BB n=3 C5C1* C5E5* C5FF*
+kind 08: table=C611 n=2 C615* C64E*
+kind 09: table=C67B n=2 C67F* C6B3*
+kind 10: table=C6CE n=3 C6D4* C6F5* C71A*
+kind 11: table=C735 n=2 C739* C75D*
+kind 12: table=C7A5 n=3 C7AB* C7D7* C80E*
+kind 13: table=C81E n=5 C828* C849* C86B* C88C* C8A3*
+kind 14: table=C8B4 n=5 C8BE* C8EA* C93B* C963* C9A9*
+kind 15: table=C9B4 n=3 C9BA* C9EA* CA13*
+kind 16: table=CA26 n=4 CA2E* CA52* CA65* CA8E*
+kind 17: table=CAA1 n~12(raw) CAA5* D5B2* 11A9 009D A804 30B9 9DB5 0490 00A4 98BD 0904 9DC2
+kind 18: table=CAE5 n~12(raw) CAE9* CB30 12A9 009D A804 30B9 9DB5 0490 00A4 C2A9 989D B904
+kind 19: table=CB33 n~12(raw) CB37* D5B2* 809D B904 0460 609D A904 9D13 0400 B9A8 B530 909D
+kind 20: table=CB6F n~12(raw) CB73* D5B2* 14A9 009D A804 30B9 9DB5 0490 57A5 04C9 05D0 01A9
+kind 21: table=CBBE n~12(raw) CBC2* D5B2* 15A9 009D A804 30B9 9DB5 0490 98BD 0904 9DC2 0498
+kind 22: table=CC09 n~12(raw) CC4E* 16A9 009D A804 30B9 9DB5 0490 C2A9 989D A504 9D00 04A0
+kind 23: table=CC95 n=10 [barbarian] CCA5* CCC5* CCE1* CCEC* CD02* CD0D* CD1E* CD2E* 80A9* 7785*
+kind 24: table=CD39 n=6 CD41* CD87* CDA4* CDC5* 80A9* 7785*
+kind 25: table=CE73 n=8 CE7F* CEA8* CEC1* CEE3* CF01* CF14* 80A9* 7785*
+kind 26: table=CFA2 n~12(raw) CFA4 08BD D004 A506 0979 8540 6079 CFB6 D02D D052 1520 A9D0
+kind 27: table=CFB0 n~12(raw) CFB6 D02D D052 1520 A9D0 8580 A977 8501 A979 9D3E 0460 A0A9
+kind 28: table=D0EB n~12(raw) D5B2* D0F7* D131* D14D* D15B* D170* 80A9 7785 8520 A9E2 9D00 0450
+kind 29: ---- (gap)
+kind 30: table=D0ED n~12(raw) D0F7* D131* D14D* D15B* D170* 80A9 7785 8520 A9E2 9D00 0450 80A9
+kind 31: table=D1C3 n~12(raw) D1C9 D1DE D1FE 08BD D004 A90F 204F E254 1EA9 089D A904 9D01
+kind 32: ---- (gap)
+kind 33: table=D21F n=2 D223* D256*
+kind 34: ---- (gap)
+kind 35: table=D2AE n~12(raw) D2B2 D2EC A0BC 3804 60BD F904 0460 1730 BD38 0448 80E9 489D
+kind 36: table=D329 n~12(raw) D32D D5B2* 80A9 7705 7785 8520 A9E2 8581 A979 9D87 0460 78A9
+kind 37: table=D357 n~12(raw) D35B D394 80A9 7705 7785 C1A9 7985 8520 A9E2 9DC0 0460 60A9
+kind 38: table=D525 n~12(raw) D52B D540 D5B2* 90BD C904 B006 A50D 2979 097F 8540 A979 9D01
+kind 39: table=D409 n~12(raw) D40B 6D20 38C7 8AA5 08E9 FD38 0480 12B0 BD38 0468 10E9 689D
+kind 40: table=D43D n~12(raw) D443 D480 D492 83A9 7785 81A9 7985 A8A9 609D A904 9D78 0480
+kind 41: table=D55C n~12(raw) D5AD 29A9 009D A804 30B9 9DB5 0490 C2A9 989D A504 9DBF 0448
+kind 42: table=CDFC n~12(raw) CDFE A0BC B904 0438 4CC9 21F0 4DC9 42F0 40B9 2904 D040 380B
+kind 43: table=D5B0 n~12 [leave](raw) D5B2* AD60 04B8 C029 03D0 E34C 20C0 F104 A220 20F5 F7FC 7B20
+kind 44: DIRECT C1F9* (boxer action)
+kind 45: DIRECT C21D* (boxer action)
+kind 46: DIRECT C241* (boxer action)
+kind 47: DIRECT C26A* (boxer action)
+kind 48: DIRECT C27C* (boxer action)
+kind 49: DIRECT C2A3* (boxer action)
