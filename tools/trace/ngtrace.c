@@ -70,7 +70,7 @@ static int strobe;
 static int watch_lo, watch_hi, watch_on;
 static int tape_fr[65536];
 static uint8_t tape_mk[65536];
-static int tape_n;
+static int tape_n; static int nmi_fr = 0;
 static FILE *edge_out;
 static int edge_mode;
 static FILE *ram_out;
@@ -537,7 +537,7 @@ int main(int argc, char **argv) {
   int tape_idx = 0;
   while (cycles < end && insns < maxm) {
     if (tape_n) {
-      int frnow = (int)(cycles / CYCLES_PER_FRAME);
+      int frnow = nmi_fr;
       while (tape_idx + 1 < tape_n && frnow >= tape_fr[tape_idx + 1]) tape_idx++;
       pad_bits = tape_mk[tape_idx];
     }
@@ -568,7 +568,7 @@ int main(int argc, char **argv) {
       int vb = in_vblank();
       if (vb && !last_vb && (reg2000 & 0x80)) {
         { uint16_t ipc = PC; push((PC >> 8) & 0xFF); push(PC & 0xFF); push(P | 0x20); if (esp < 512) { eshadow[esp] = PC; eshadow_plus[esp] = 0; esp++; } P |= 0x04; PC = mem_rd(0xFFFA) | ((uint16_t)mem_rd(0xFFFB) << 8); edge(7, ipc, PC); }
-        nmi_count++;
+        nmi_fr = (int)(cycles / CYCLES_PER_FRAME); nmi_count++;
         cycles += 7;
       }
       last_vb = vb;
